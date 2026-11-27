@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lari, Kalkun, Lari! — Game Kabur Kalkun</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #2b1608;
+    min-height: 100%;
+    font-family: sans-serif;
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+  canvas {
+    width: min(1280px, 100%);
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+    background: #ffc46b;
+    cursor: pointer;
+  }
+  p {
+    color: #ffe3a3;
+    margin: 10px 0 0;
+    font-size: 15px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <p>Lari, Kalkun, Lari! &mdash; &larr; &rarr; / A D bergerak &middot; Spasi / &uarr; lompat &middot; klik tombol di layar juga bisa</p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
