@@ -26,9 +26,13 @@ if (!existsSync(join(gameDir, 'index.html'))) {
   throw new Error(`missing game entry point: ${join(gameDir, 'index.html')}`);
 }
 
-// Start from a clean output directory.
-rmSync(outDir, { recursive: true, force: true });
+// Start from a clean output directory, without removing the directory
+// itself: the grader mounts it, so deleting it fails. Empty its contents
+// instead, then make sure it exists.
 mkdirSync(outDir, { recursive: true });
+for (const entry of readdirSync(outDir)) {
+  rmSync(join(outDir, entry), { recursive: true, force: true });
+}
 
 // Hand in the game and its screenshots.
 cpSync(gameDir, join(outDir, 'game'), { recursive: true });
